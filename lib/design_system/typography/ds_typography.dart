@@ -273,11 +273,517 @@ class DSTypography {
     ),
   );
 
-  /// Desktop typography (scaled up for larger screens)
-  static DSTypographyData get desktop => mobile.scale(1.1);
+  /// Desktop typography (Figma-defined values for desktop screens)
+  static const DSTypographyData desktop = DSTypographyData(
+    // Display styles - Display/*
+    displayLarge: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 48,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 64/48
+      letterSpacing: -1.2,
+    ),
+    displayDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 40,
+      fontWeight: FontWeight.w600,
+      height: 1.2, // 48/40
+      letterSpacing: -1,
+    ),
+    displaySmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 32,
+      fontWeight: FontWeight.w600,
+      height: 1.25, // 40/32
+      letterSpacing: -0.8,
+    ),
 
-  /// Deck/Presentation typography (scaled up for presentations)
-  static DSTypographyData get deck => mobile.scale(1.25);
+    // Heading styles - Heading/*
+    headingLarge: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 32,
+      fontWeight: FontWeight.w600,
+      height: 1.25, // 40/32
+      letterSpacing: -0.8,
+    ),
+    headingDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 24,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 32/24
+      letterSpacing: -0.48,
+    ),
+    headingSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 24/18
+      letterSpacing: -0.27,
+    ),
+
+    // Line Large styles - Line Large/*
+    lineLargeRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      height: 1.25, // 20/16
+      letterSpacing: -0.24,
+    ),
+    lineLargeMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.25, // 20/16
+      letterSpacing: -0.24,
+    ),
+    lineLargeBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      height: 1.25, // 20/16
+      letterSpacing: -0.24,
+    ),
+
+    // Para Large styles - Para Large/*
+    paraLargeRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      height: 1.5, // 24/16
+      letterSpacing: -0.24,
+    ),
+    paraLargeMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.5, // 24/16
+      letterSpacing: -0.24,
+    ),
+    paraLargeBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      height: 1.5, // 24/16
+      letterSpacing: -0.24,
+    ),
+
+    // Line Default styles - Line Default/*
+    lineDefaultRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      height: 1.143, // 16/14
+      letterSpacing: -0.14,
+    ),
+    lineDefaultMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.143, // 16/14
+      letterSpacing: -0.14,
+    ),
+    lineDefaultBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.143, // 16/14
+      letterSpacing: -0.14,
+    ),
+
+    // Para Default styles - Para Default/*
+    paraDefaultRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      height: 1.429, // 20/14
+      letterSpacing: -0.14,
+    ),
+    paraDefaultMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.429, // 20/14
+      letterSpacing: -0.14,
+    ),
+    paraDefaultBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.429, // 20/14
+      letterSpacing: -0.14,
+    ),
+
+    // Line Small styles - Line Small/*
+    lineSmallRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.333, // 16/12
+      letterSpacing: 0,
+    ),
+    lineSmallMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      height: 1.333, // 16/12
+      letterSpacing: 0,
+    ),
+    lineSmallBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 16/12
+      letterSpacing: 0,
+    ),
+
+    // Para Small styles - Para Small/*
+    paraSmallRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.667, // 20/12
+      letterSpacing: 0,
+    ),
+    paraSmallMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      height: 1.667, // 20/12
+      letterSpacing: 0,
+    ),
+    paraSmallBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      height: 1.667, // 20/12
+      letterSpacing: 0,
+    ),
+
+    // Uppercase styles - Uppercase/*
+    uppercaseDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      height: 1.333, // 16/12
+      letterSpacing: 0.6,
+    ),
+    uppercaseBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 16/12
+      letterSpacing: 0.6,
+    ),
+
+    // Disclaimer styles - Disclaimer/*
+    disclaimerDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 10,
+      fontWeight: FontWeight.w500,
+      height: 1.2, // 12/10
+      letterSpacing: 0.1,
+    ),
+    disclaimerParaDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 10,
+      fontWeight: FontWeight.w400,
+      height: 1.6, // 16/10
+      letterSpacing: 0.1,
+    ),
+    disclaimerSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 10,
+      fontWeight: FontWeight.w500,
+      height: 1.2, // 12/10
+      letterSpacing: 0.1,
+    ),
+    disclaimerParaSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 10,
+      fontWeight: FontWeight.w400,
+      height: 1.6, // 16/10
+      letterSpacing: 0.1,
+    ),
+
+    // Number styles - Number/*
+    numberLarge: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 48,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 64/48
+      letterSpacing: -1.2,
+    ),
+    numberDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 40,
+      fontWeight: FontWeight.w600,
+      height: 1.2, // 48/40
+      letterSpacing: -1,
+    ),
+    numberSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 28,
+      fontWeight: FontWeight.w600,
+      height: 1.143, // 32/28
+      letterSpacing: -0.7,
+    ),
+  );
+
+  /// Deck/Presentation typography (Figma-defined values for presentations)
+  static const DSTypographyData deck = DSTypographyData(
+    // Display styles - Display/*
+    displayLarge: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 64,
+      fontWeight: FontWeight.w600,
+      height: 1.25, // 80/64
+      letterSpacing: -1.6,
+    ),
+    displayDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 56,
+      fontWeight: FontWeight.w600,
+      height: 1.286, // 72/56
+      letterSpacing: -1.4,
+    ),
+    displaySmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 48,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 64/48
+      letterSpacing: -1.2,
+    ),
+
+    // Heading styles - Heading/*
+    headingLarge: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 40,
+      fontWeight: FontWeight.w600,
+      height: 1.2, // 48/40
+      letterSpacing: -1,
+    ),
+    headingDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 32,
+      fontWeight: FontWeight.w600,
+      height: 1.25, // 40/32
+      letterSpacing: -0.8,
+    ),
+    headingSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 24,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 32/24
+      letterSpacing: -0.48,
+    ),
+
+    // Line Large styles - Line Large/*
+    lineLargeRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w400,
+      height: 1.333, // 24/18
+      letterSpacing: -0.27,
+    ),
+    lineLargeMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      height: 1.333, // 24/18
+      letterSpacing: -0.27,
+    ),
+    lineLargeBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 24/18
+      letterSpacing: -0.27,
+    ),
+
+    // Para Large styles - Para Large/*
+    paraLargeRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w400,
+      height: 1.556, // 28/18
+      letterSpacing: -0.27,
+    ),
+    paraLargeMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      height: 1.556, // 28/18
+      letterSpacing: -0.27,
+    ),
+    paraLargeBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+      height: 1.556, // 28/18
+      letterSpacing: -0.27,
+    ),
+
+    // Line Default styles - Line Default/*
+    lineDefaultRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      height: 1.25, // 20/16
+      letterSpacing: -0.24,
+    ),
+    lineDefaultMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.25, // 20/16
+      letterSpacing: -0.24,
+    ),
+    lineDefaultBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      height: 1.25, // 20/16
+      letterSpacing: -0.24,
+    ),
+
+    // Para Default styles - Para Default/*
+    paraDefaultRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      height: 1.5, // 24/16
+      letterSpacing: -0.24,
+    ),
+    paraDefaultMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.5, // 24/16
+      letterSpacing: -0.24,
+    ),
+    paraDefaultBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      height: 1.5, // 24/16
+      letterSpacing: -0.24,
+    ),
+
+    // Line Small styles - Line Small/*
+    lineSmallRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      height: 1.143, // 16/14
+      letterSpacing: -0.14,
+    ),
+    lineSmallMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.143, // 16/14
+      letterSpacing: -0.14,
+    ),
+    lineSmallBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.143, // 16/14
+      letterSpacing: -0.14,
+    ),
+
+    // Para Small styles - Para Small/*
+    paraSmallRegular: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      height: 1.714, // 24/14
+      letterSpacing: -0.14,
+    ),
+    paraSmallMedium: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.714, // 24/14
+      letterSpacing: -0.14,
+    ),
+    paraSmallBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.714, // 24/14
+      letterSpacing: -0.14,
+    ),
+
+    // Uppercase styles - Uppercase/*
+    uppercaseDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.143, // 16/14
+      letterSpacing: 0.7,
+    ),
+    uppercaseBold: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.143, // 16/14
+      letterSpacing: 0.7,
+    ),
+
+    // Disclaimer styles - Disclaimer/*
+    disclaimerDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      height: 1.333, // 16/12
+      letterSpacing: 0,
+    ),
+    disclaimerParaDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.667, // 20/12
+      letterSpacing: 0,
+    ),
+    disclaimerSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      height: 1.333, // 16/12
+      letterSpacing: 0,
+    ),
+    disclaimerParaSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.667, // 20/12
+      letterSpacing: 0,
+    ),
+
+    // Number styles - Number/*
+    numberLarge: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 64,
+      fontWeight: FontWeight.w600,
+      height: 1.25, // 80/64
+      letterSpacing: -1.6,
+    ),
+    numberDefault: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 56,
+      fontWeight: FontWeight.w600,
+      height: 1.286, // 72/56
+      letterSpacing: -1.4,
+    ),
+    numberSmall: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 48,
+      fontWeight: FontWeight.w600,
+      height: 1.333, // 64/48
+      letterSpacing: -1.2,
+    ),
+  );
 }
 
 /// Immutable typography data class containing all text styles.
