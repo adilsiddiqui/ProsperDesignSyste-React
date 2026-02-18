@@ -1,81 +1,111 @@
 ---
-name: prosper-design-system-flutter
-description: Prosper Design System (Flutter) with Figma-aligned tokens. Use when implementing UI from Figma, building Flutter screens from designs, or when the user mentions design tokens, Figma, or Prosper Design System. Ensures all styling uses design tokens—no hardcoded colors, spacing, or typography.
+name: prosper-design-system-react
+description: Prosper Design System (React) with Figma-aligned tokens. Use when implementing UI from Figma in React projects, building React screens from designs, or when the user mentions design tokens, Figma, or Prosper Design System in a React context. Ensures all styling uses design tokens—no hardcoded colors, spacing, or typography.
 ---
 
-# Prosper Design System
+# Prosper Design System (React)
 
-A token-based Flutter design system with Figma naming fidelity. All styling MUST use design tokens—no hardcoded values. Use this skill when implementing any Figma design so the agent maps design styles to tokens correctly.
+A token-based React design system with Figma naming fidelity. All styling MUST use design tokens—no hardcoded values. Use this skill when implementing any Figma design in React so the agent maps design styles to tokens correctly.
 
 ## Core Principle
 
 ```
-❌ NEVER: Color(0xFF191919), fontSize: 16, padding: EdgeInsets.all(16)
-✅ ALWAYS: context.ds.colors.textPrimary, context.ds.typography.lineDefaultMedium, DSSpacing.md
+❌ NEVER: color: '#191919', fontSize: 16, padding: 16
+✅ ALWAYS: ds.colors.textPrimary, ds.typography.lineDefaultMedium, ds.spacing.md
 ```
 
 ## Package Import
 
-All tokens live in the `prosper_design_system` package. In apps that depend on it:
+Tokens live in the `prosper-design-system-react` package. In apps that depend on it:
 
-```dart
-import 'package:prosper_design_system/design_system/design_system.dart';
+```ts
+import {
+  DesignSystemProvider,
+  useDesignSystem,
+  themeLight,
+  themeDark,
+  getOriginalName,
+  getFigmaSafeName,
+  typographyToStyle,
+} from 'prosper-design-system-react';
 ```
 
 ## Theme Setup
 
-```dart
-MaterialApp(
-  theme: DS.theme.light,
-  darkTheme: DS.theme.dark,
-  themeMode: ThemeMode.system,
-  // ...
-)
+Wrap the app with `DesignSystemProvider` and use the `useDesignSystem()` hook in components:
+
+```tsx
+import { DesignSystemProvider, useDesignSystem } from 'prosper-design-system-react';
+
+function App() {
+  return (
+    <DesignSystemProvider mode="light">
+      <MyApp />
+    </DesignSystemProvider>
+  );
+}
+
+// In any component:
+function MyComponent() {
+  const ds = useDesignSystem();
+  return <div style={{ color: ds.colors.textPrimary }}>Content</div>;
+}
 ```
 
-The package themes already include `DSThemeExtension`, so `context.ds` is available in any widget under this `MaterialApp`.
+Alternatively, inject CSS custom properties with `getCssVarsLight()` / `getCssVarsDark()` and use `var(--ds-color-text-primary)`, `var(--ds-spacing-md)`, etc. in CSS or styled-components.
 
 ## Quick Reference
 
 ### Accessing Tokens
 
-```dart
-// Via BuildContext (theme-aware - PREFERRED)
-context.ds.colors.textPrimary
-context.ds.typography.headingLarge
-context.ds.shadows.shadow200
+```tsx
+// Via useDesignSystem() (theme-aware - PREFERRED)
+const ds = useDesignSystem();
+ds.colors.textPrimary
+ds.colors.bgPrimary
+ds.spacing.md
+ds.radius.xl
+ds.shadows.shadow200
+// Typography: use typographyToStyle(ds.typography.lineDefaultMedium) for style object
 
-// Via DS class (static access)
-DS.space.md
-DS.radius.xl
-DS.colors(DSThemeMode.dark).bgPrimary
+// Via theme object (static)
+import { themeLight, themeDark } from 'prosper-design-system-react';
+themeLight.colors.textPrimary
+themeLight.spacing.md
 ```
+
+### CSS Variables (if using getCssVarsLight/Dark)
+
+- Colors: `var(--ds-color-text-primary)`, `var(--ds-color-bg-primary)`
+- Spacing: `var(--ds-spacing-md)`, `var(--ds-spacing-xl)`
+- Radius: `var(--ds-radius-xl)`
+- Shadows: `var(--ds-shadow-200)`
 
 ---
 
 ## Figma Implementation Workflow
 
-When implementing UI from Figma:
+When implementing UI from Figma in React:
 
 1. **Map Figma styles to design system tokens.** Match Figma style names to token names:
-   - Figma "text/primary" or "✦/text/primary" → `context.ds.colors.textPrimary`
-   - Figma "bg/primary" → `context.ds.colors.bgPrimary`
-   - Figma "spacing/md" → `DSSpacing.md` or `DS.space.md`
-   - Figma "radius/xl" → `DS.radius.xl` or `DSRadius.xl.circular`
-   - Figma "Display/Large" → `context.ds.typography.displayLarge`
+   - Figma "text/primary" or "✦/text/primary" → `ds.colors.textPrimary` or `var(--ds-color-text-primary)`
+   - Figma "bg/primary" → `ds.colors.bgPrimary`
+   - Figma "spacing/md" → `ds.spacing.md` or `var(--ds-spacing-md)`
+   - Figma "radius/xl" → `ds.radius.xl` or `var(--ds-radius-xl)`
+   - Figma "Display/Large" → `ds.typography.displayLarge` (use `typographyToStyle(ds.typography.displayLarge)` for styles)
 
-2. **Resolve Figma token names to Dart identifiers.** Use `DSTokenNames` from the package:
-   - `DSTokenNames.getDartSafeName('✦/text/primary')` → `'textPrimary'` (use with `context.ds.colors.textPrimary`)
-   - `DSTokenNames.getOriginalName('textPrimary')` → `'✦/text/primary'` (for reverse lookup)
+2. **Resolve Figma token names to JS identifiers.** Use the package exports:
+   - `getFigmaSafeName('✦/text/primary')` → `'textPrimary'` (use with `ds.colors.textPrimary`)
+   - `getOriginalName('textPrimary')` → `'✦/text/primary'` (for reverse lookup)
 
-3. **Map Figma components to token-based widgets:**
-   - Cards: `bgSecondary` or `bgPrimary`, `DSRadius.xl.circular`, `context.ds.shadows.shadow200`, padding `DSEdgeInsets.card` or `DSSpacing.md.all`
-   - Primary buttons: `bgActionPrimary`, `textActionPrimary`, `DSRadius.xl`
-   - Status chips: `signalBgPositivePrimary` / `signalTextPositive` for success; `signalBgNegativePrimary` / `signalTextNegative` for error; `DSRadius.full.circular`
-   - Dividers: `context.ds.colors.borderPrimary`
-   - Icons: always `DSIcon(DSIcons.<name>)` with `context.ds.colors.iconPrimary` (or signal colors) for color
+3. **Map Figma components to token-based React:**
+   - Cards: `ds.colors.bgSecondary` or `bgPrimary`, `ds.radius.xl`, `ds.shadows.shadow200`, padding `ds.spacing.md` or `edgeInsets.card`
+   - Primary buttons: `ds.colors.bgActionPrimary`, `ds.colors.textActionPrimary`, `ds.radius.xl`
+   - Status chips: `signalBgPositivePrimary` / `signalTextPositive` for success; `signalBgNegativePrimary` / `signalTextNegative` for error; `ds.radius.full`
+   - Dividers: `ds.colors.borderPrimary`
+   - Icons: use SVG assets from the repo (e.g. `assets/icons/`) and color with `ds.colors.iconPrimary` or signal colors—never hardcode fill color.
 
-4. **Never hardcode values from Figma.** If a Figma frame uses "16px padding", use `DSSpacing.md` (16), not `EdgeInsets.all(16)`. If a color is "#191919", use `context.ds.colors.textPrimary` (or the correct semantic token), not `Color(0xFF191919)`.
+4. **Never hardcode values from Figma.** If a Figma frame uses "16px padding", use `ds.spacing.md` (16), not `padding: 16`. If a color is "#191919", use `ds.colors.textPrimary` (or the correct semantic token), not `color: '#191919'`.
 
 ---
 
@@ -83,7 +113,7 @@ When implementing UI from Figma:
 
 ### Colors (100+ tokens)
 
-Access: `context.ds.colors.<token>` or `DS.colors(mode).<token>`
+Access: `ds.colors.<token>` or `var(--ds-color-<kebab-token>)`
 
 | Category | Tokens | Purpose |
 |----------|--------|---------|
@@ -99,7 +129,7 @@ Access: `context.ds.colors.<token>` or `DS.colors(mode).<token>`
 
 ### Typography (27 styles)
 
-Access: `context.ds.typography.<style>`. Font: **Inter**; weights 400, 500, 600.
+Access: `ds.typography.<style>`. Font: **Inter**; weights 400, 500, 600. Use `typographyToStyle(ds.typography.lineDefaultMedium)` for a React style object.
 
 | Style | Size | Weight | Use For |
 |-------|------|--------|---------|
@@ -118,7 +148,7 @@ Access: `context.ds.typography.<style>`. Font: **Inter**; weights 400, 500, 600.
 
 ### Spacing (15 tokens)
 
-Access: `DS.space.<token>` or `DSSpacing.<token>`
+Access: `ds.spacing.<token>` or `var(--ds-spacing-<token>)`
 
 | Token | Value | Token | Value |
 |-------|-------|-------|-------|
@@ -128,11 +158,11 @@ Access: `DS.space.<token>` or `DSSpacing.<token>`
 | `xs` | 8px | `xl2`–`xl8` | 32–80px |
 | `sm` | 12px | | |
 
-**Helpers:** `DSSpacing.md.all`, `DSSpacing.xl.horizontal`, `DSEdgeInsets.page`, `DSEdgeInsets.card`
+**Helpers:** `edgeInsets.page`, `edgeInsets.card`, `edgeInsets.listItem` (from package).
 
 ### Radius (3 tokens)
 
-Access: `DS.radius.<token>` or `DSRadius.<token>`
+Access: `ds.radius.<token>` or `var(--ds-radius-<token>)`
 
 | Token | Value | Use |
 |-------|-------|-----|
@@ -140,11 +170,9 @@ Access: `DS.radius.<token>` or `DSRadius.<token>`
 | `xl3` | 24px | Large cards, modals |
 | `full` | 9999px | Pills, avatars |
 
-**Helper:** `DSRadius.xl.circular`, `DSRadius.xl3.top`
-
 ### Shadows (4 levels)
 
-Access: `context.ds.shadows.<level>`
+Access: `ds.shadows.<level>` or `var(--ds-shadow-<level>)`
 
 | Level | Use For |
 |-------|---------|
@@ -153,74 +181,118 @@ Access: `context.ds.shadows.<level>`
 | `shadow500` | Elevated (modals) |
 | `shadow700` | High elevation (dialogs) |
 
-### Icons (292 icons)
+### Icons
 
-Access: `DSIcon(DSIcons.<name>)`. Line (default) and solid variants; sizes via `DSIconSize`, color via `context.ds.colors.iconPrimary` or signal colors.
+Icons are SVG assets (see repo `assets/icons/` or the design system package). Use them with color from tokens: `ds.colors.iconPrimary` or signal colors. Do not hardcode fill or color on icons.
 
 ---
 
 ## Implementation Patterns
 
-### Standard Widget
+### Standard box (inline styles)
 
-```dart
-Container(
-  padding: DSSpacing.md.all,
-  margin: DSSpacing.xs.vertical,
-  decoration: BoxDecoration(
-    color: context.ds.colors.bgSecondary,
-    borderRadius: DSRadius.xl.circular,
-    border: Border.all(color: context.ds.colors.borderPrimary),
-  ),
-  child: Text(
-    'Content',
-    style: context.ds.typography.lineDefaultMedium.copyWith(
-      color: context.ds.colors.textPrimary,
-    ),
-  ),
-)
+```tsx
+function Box() {
+  const ds = useDesignSystem();
+  return (
+    <div
+      style={{
+        padding: ds.spacing.md,
+        margin: `${ds.spacing.xs}px 0`,
+        backgroundColor: ds.colors.bgSecondary,
+        borderRadius: ds.radius.xl,
+        border: `1px solid ${ds.colors.borderPrimary}`,
+      }}
+    >
+      <p
+        style={{
+          ...typographyToStyle(ds.typography.lineDefaultMedium),
+          color: ds.colors.textPrimary,
+        }}
+      >
+        Content
+      </p>
+    </div>
+  );
+}
 ```
 
-### Card with Shadow
+### Card with shadow
 
-```dart
-Container(
-  padding: DSEdgeInsets.card,
-  decoration: BoxDecoration(
-    color: context.ds.colors.bgPrimary,
-    borderRadius: DSRadius.xl.circular,
-    boxShadow: context.ds.shadows.shadow200,
-  ),
-  child: Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text('Title', style: context.ds.typography.headingSmall),
-      SizedBox(height: DSSpacing.xs),
-      Text('Description', style: context.ds.typography.lineSmallRegular),
-    ],
-  ),
-)
+```tsx
+function Card() {
+  const ds = useDesignSystem();
+  return (
+    <div
+      style={{
+        padding: ds.spacing.md,
+        backgroundColor: ds.colors.bgPrimary,
+        borderRadius: ds.radius.xl,
+        boxShadow: ds.shadows.shadow200,
+      }}
+    >
+      <h3 style={{ ...typographyToStyle(ds.typography.headingSmall), color: ds.colors.textPrimary }}>
+        Title
+      </h3>
+      <p
+        style={{
+          marginTop: ds.spacing.xs,
+          ...typographyToStyle(ds.typography.lineSmallRegular),
+          color: ds.colors.textSecondary,
+        }}
+      >
+        Description
+      </p>
+    </div>
+  );
+}
 ```
 
-### Status Indicator
+### With styled-components or CSS modules
 
-```dart
-Container(
-  padding: EdgeInsets.symmetric(
-    horizontal: DSSpacing.sm,
-    vertical: DSSpacing.xs2,
-  ),
-  decoration: BoxDecoration(
-    color: context.ds.colors.signalBgPositivePrimary,
-    borderRadius: DSRadius.full.circular,
-  ),
-  child: Text(
-    '+12.5%',
-    style: context.ds.typography.lineSmallBold.copyWith(
-      color: context.ds.colors.signalTextPositive,
-    ),
-  ),
-)
+```tsx
+import { useDesignSystem } from 'prosper-design-system-react';
+import styled from 'styled-components';
+
+function CardStyled() {
+  const ds = useDesignSystem();
+  const CardWrapper = styled.div`
+    padding: ${ds.spacing.md}px;
+    background-color: ${ds.colors.bgPrimary};
+    border-radius: ${ds.radius.xl}px;
+    box-shadow: ${ds.shadows.shadow200};
+  `;
+  return (
+    <CardWrapper>
+      <h3 style={{ ...typographyToStyle(ds.typography.headingSmall), color: ds.colors.textPrimary }}>
+        Title
+      </h3>
+    </CardWrapper>
+  );
+}
+```
+
+Or use CSS variables after injecting theme: `padding: var(--ds-spacing-md); background: var(--ds-color-bg-primary);`.
+
+### Status indicator
+
+```tsx
+function StatusChip({ value }: { value: string }) {
+  const ds = useDesignSystem();
+  return (
+    <span
+      style={{
+        padding: `${ds.spacing.xs2}px ${ds.spacing.sm}px`,
+        backgroundColor: ds.colors.signalBgPositivePrimary,
+        borderRadius: ds.radius.full,
+        ...typographyToStyle(ds.typography.lineSmallBold),
+        color: ds.colors.signalTextPositive,
+      }}
+    >
+      {value}
+    </span>
+  );
+}
 ```
 
 ---
@@ -229,26 +301,26 @@ Container(
 
 Before completing any UI work, verify:
 
-- [ ] **No hardcoded colors** — All colors use `context.ds.colors.<token>`
-- [ ] **No hardcoded sizes** — All spacing uses `DSSpacing.<token>` or `DS.space.<token>`
-- [ ] **No hardcoded fonts** — All text uses `context.ds.typography.<style>`
-- [ ] **No hardcoded radius** — All corners use `DSRadius.<token>` or `DS.radius.<token>`
-- [ ] **Icons from library** — All icons use `DSIcon(DSIcons.<name>)`
-- [ ] **Theme-aware** — Widget renders correctly in both light and dark modes
+- [ ] **No hardcoded colors** — All colors use `ds.colors.<token>` or `var(--ds-color-*)`
+- [ ] **No hardcoded sizes** — All spacing uses `ds.spacing.<token>` or `var(--ds-spacing-*)`
+- [ ] **No hardcoded fonts** — All text uses `ds.typography.<style>` via `typographyToStyle()` or equivalent
+- [ ] **No hardcoded radius** — All corners use `ds.radius.<token>` or `var(--ds-radius-*)`
+- [ ] **Icons use token colors** — Icon fill/color from `ds.colors.iconPrimary` or signal colors
+- [ ] **Theme-aware** — Component works in both light and dark if app supports it
 
 ---
 
 ## Package Files (reference)
 
-When the app depends on `package:prosper_design_system`, token sources are:
+When the app depends on `prosper-design-system-react`, token sources are in this repo:
 
-- **Colors:** `design_system/colors/ds_colors.dart`
-- **Typography:** `design_system/typography/ds_typography.dart`
-- **Spacing:** `design_system/spacing/ds_spacing.dart`
-- **Radius:** `design_system/radius/ds_radius.dart`
-- **Shadows:** `design_system/shadows/ds_shadows.dart`
-- **Icons:** `design_system/icons/ds_icons.dart`, `design_system/icons/ds_icon_widget.dart`
-- **Theme:** `design_system/theme/ds_theme.dart`, `design_system/theme/ds_theme_extension.dart`
-- **Figma name mapping:** `design_system/tokens/token_names.dart` (`DSTokenNames`)
+- **Theme:** `packages/prosper-design-system-react/src/theme.ts`
+- **Colors:** `packages/prosper-design-system-react/src/colors.ts`
+- **Typography:** `packages/prosper-design-system-react/src/typography.ts`
+- **Spacing:** `packages/prosper-design-system-react/src/spacing.ts`
+- **Radius:** `packages/prosper-design-system-react/src/radius.ts`
+- **Shadows:** `packages/prosper-design-system-react/src/shadows.ts`
+- **Figma name mapping:** `packages/prosper-design-system-react/src/tokenNames.ts` (`getOriginalName`, `getFigmaSafeName`)
+- **Context/hook:** `packages/prosper-design-system-react/src/DesignSystemContext.tsx` (`useDesignSystem`)
 
-For the full token list and setup (fonts, assets), see the design system README in the package or repo (`lib/design_system/README.md`).
+For install and usage, see `packages/prosper-design-system-react/README.md`.

@@ -1,42 +1,72 @@
-# Prosper Design System (Flutter)
+# Prosper Design System
 
-This repo includes the Cursor skill **prosper-design-system-flutter** for token-based Flutter UI from Figma.
+This repo provides the **Prosper Design System** for **React** and a Cursor/Codex skill (**prosper-design-system-react**) for token-based React UI from Figma. All styling uses design tokens—no hardcoded colors, spacing, or typography.
 
-A new Flutter project.
+The canonical skill and primary consumption are **React**. A legacy Flutter implementation remains in this repo (see [Flutter (legacy)](#flutter-legacy) below) for reference.
 
-## Getting Started
+## React Design System
 
-This project is a starting point for a Flutter application.
+### Package
 
-A few resources to get you started if this is your first Flutter project:
+The React design tokens and theme live in **`packages/prosper-design-system-react/`**:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **Theme:** Light/dark palettes (colors, spacing, radius, typography, shadows)
+- **React:** `DesignSystemProvider`, `useDesignSystem()` hook
+- **CSS variables:** `getCssVarsLight()` / `getCssVarsDark()` for `var(--ds-*)` usage
+- **Figma mapping:** `getOriginalName()`, `getFigmaSafeName()` for Figma token names
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+See [packages/prosper-design-system-react/README.md](packages/prosper-design-system-react/README.md) for install and usage.
 
-## Design System
+### Using this design system in another project (React)
 
-This project uses the **Prosper Design System**: a token-based Flutter design system aligned with Figma, with full light and dark theme support. All UI styling (colors, typography, spacing, radius, shadows, icons) goes through design tokens. For the full token reference, usage examples, and file structure, see [lib/design_system/README.md](lib/design_system/README.md).
+You can use the Prosper Design System and its Cursor skill in other React apps so that implementing Figma designs uses tokens instead of hardcoded values.
 
-### Using this design system in another project
+1. **Cursor skill** — Copy the skill into your project so Cursor uses it when implementing UI from Figma in React:
+   - Copy the contents of the [skill/](skill/) folder into your project as **`.cursor/skills/prosper-design-system-react/`**, or
+   - Copy [.cursor/skills/prosper-design-system-react/](.cursor/skills/prosper-design-system-react/) into your repo as `.cursor/skills/prosper-design-system-react/`.
 
-You can use the Prosper Design System and its Cursor skill in other Flutter apps so that implementing Figma designs uses tokens instead of hardcoded values. The Cursor skill name is **prosper-design-system-flutter**; copy the skill folder to `.cursor/skills/prosper-design-system-flutter/` in your project.
-
-1. **Cursor skill** — Copy the skill into your project so Cursor uses it when implementing UI from Figma:
-   - Copy [.cursor/skills/prosper-design-system-flutter/](.cursor/skills/prosper-design-system-flutter/) into your repo as `.cursor/skills/prosper-design-system-flutter/`, or
-   - Copy the contents of the [skill/](skill/) folder into your project as `.cursor/skills/prosper-design-system-flutter/`.
-2. **Flutter dependency** — Add the design system package to your app’s `pubspec.yaml`:
-   ```yaml
-   dependencies:
-     prosper_design_system:
-       git:
-         url: https://github.com/<your-org>/ClaudeDesignSystem.git
-     flutter_svg: ^2.0.10+1
+2. **React dependency** — Add the design system package. From this repo (git dependency):
+   ```json
+   {
+     "dependencies": {
+       "prosper-design-system-react": "git+https://github.com/<your-org>/ProsperDesignSystem.git#main"
+     }
+   }
    ```
-   Replace the `url` with your fork or the repo that contains this package (package is at repo root).
-3. **App setup** — In your app, use `MaterialApp(theme: DS.theme.light, darkTheme: DS.theme.dark, ...)` and add the Inter font assets. See [lib/design_system/README.md](lib/design_system/README.md) for fonts and assets.
+   If the package is in a monorepo subfolder, use the appropriate path or workspace reference (see [packages/prosper-design-system-react/README.md](packages/prosper-design-system-react/README.md)).
 
-When implementing from Figma, use the Prosper Design System skill in Cursor so the agent applies token-based styling and Figma name mapping (`DSTokenNames`).
+3. **App setup** — In your React app:
+   - Wrap the app with `<DesignSystemProvider mode="light">` (or `mode="dark"`).
+   - Use `useDesignSystem()` in components to access `ds.colors`, `ds.spacing`, `ds.radius`, `ds.shadows`, `ds.typography`.
+   - Optionally inject CSS vars with `getCssVarsLight()` / `getCssVarsDark()` and use `var(--ds-color-text-primary)`, etc.
+   - Load the **Inter** font (used by the typography tokens).
+
+When implementing from Figma in React, use the **prosper-design-system-react** skill in Cursor so the agent applies token-based styling and Figma name mapping.
+
+### Codex users
+
+To install the skill for Codex:
+
+```bash
+scripts/install-skill-from-github.py --repo <owner>/ProsperDesignSystem --path skill --name prosper-design-system-react
+```
+
+(Requires the Codex skill-installer; installs into `$CODEX_HOME/skills`.)
+
+---
+
+## Flutter (legacy)
+
+This repository also contains a **Flutter** design system implementation under [lib/](lib/) (Dart package at repo root). It is kept for reference; the **canonical skill and primary consumption are React**. If you still use the Flutter package:
+
+- Flutter token sources: [lib/design_system/](lib/design_system/) (colors, typography, spacing, radius, shadows, icons, theme).
+- The Cursor skill for Flutter (**prosper-design-system-flutter**) has been replaced by **prosper-design-system-react**. For Flutter-only workflows you would need to restore or maintain a Flutter skill separately.
+
+---
+
+## Repository structure
+
+- **packages/prosper-design-system-react/** — React design tokens and theme (canonical for new use).
+- **skill/** — Standalone export of the Cursor/Codex skill (React). Copy to `.cursor/skills/prosper-design-system-react/` or install via Codex.
+- **.cursor/skills/prosper-design-system-react/** — Same skill for use inside this repo.
+- **lib/** — Legacy Flutter design system (see [Flutter (legacy)](#flutter-legacy) above).
